@@ -183,7 +183,7 @@
 <div id="bar"><button data-d="-1" aria-label="گل قبلی">&#8249;</button><span id="name">1 / 3</span><button data-d="1" aria-label="گل بعدی">&#8250;</button></div>
 <div id="mail"><div id="paper"><canvas id="leaf" width="300" height="230"></canvas><p id="type" dir="rtl"></p></div><canvas id="env" width="300" height="190"></canvas></div>
 <div id="love-box" dir="rtl" aria-live="polite">
-  <p>یه سؤال... دوست داری بازم باهم حرف بزنیم؟ 🌷<br><small>پاسخت محرمانه می‌مونه. اگر موافق باشی، شماره‌ات برای کسری ارسال می‌شه تا بتونید دوباره در ارتباط باشید.</small></p>
+  <p>, would you like to keep in touch somewhere other than Instagram? Maybe Telegram? 😁 🌷<br><small>پاسخت محرمانه می‌مونه. اگر موافق باشی، شماره‌ات برای کسری ارسال می‌شه تا بتونید دوباره در ارتباط باشید.</small></p>
   <div class="love-actions" id="love-actions">
     <button id="love-yes" type="button">آره، می‌خوام ❤️</button>
     <button id="love-no" class="no" type="button">نه، نمی‌خوام</button>
@@ -1156,7 +1156,7 @@ document.querySelectorAll('#bar button').forEach(b => b.addEventListener('click'
   });
   art('leaf', (x, y, W, H) => x < 14 || x > W - 20 || y < 18 || y > H - 12 ? green(1) : green(0.1));
 }
-const NOTE = Array.from("/* این سایتو برا شما نوشتم */\nاز طرف کسری\nباحال بود بهم بگو 🤙🌹");
+const NOTE = Array.from("/* این سایتو برا شما نوشتم */\nfrom kasra T   \nباحال بود بهم بگو 🤙🌹");
 
 let W, H, DPR;
 function resize() {
@@ -1221,7 +1221,7 @@ const scene = [
     : { o, form: switched >= 0 && i === prev ? out : 0, grow: 1 });
   // Reveal the replacement flower gallery when the original bouquet would appear.
   // The original canvas remains active underneath: heart, letter, gifts and portrait stay.
-  const finalSceneReady = t > 27.5;
+  const finalSceneReady = t > 20.5;
   document.body.classList.toggle('show-flowers', t > 14.6);
   document.getElementById('bar').classList.toggle('on', false);
   loveBox.classList.toggle('on', finalSceneReady);
@@ -1238,7 +1238,7 @@ const scene = [
   // Old bouquets are intentionally not drawn: the transparent iframe above
   // supplies the replacement seven-flower gallery. Keep the original name/photo.
   gl.uniform1f(U.uFlap, 1); gl.uniform1f(U.uSize, 1); gl.uniform3f(U.uPos, 0, 0, 0);
-  draw(G.name.pts, later(16.5, 19), [0, 0, 0], 1, 0.12, 1);
+  draw(G.name.pts, later(12, 14), [0, 0, 0], 1, 0.12, 1);
   const framed = later(19, 22), ps = Math.max(1.6, Math.min(cv.height, cv.width * 1.2) / 900 * 2.5);
   gl.uniform1f(U.uSize, size); gl.uniform3fv(U.uPos, pos);
   draw(G.photoFrame.pts, later(8, 10), [0, 0, 0], 1, 0.12, 1);
