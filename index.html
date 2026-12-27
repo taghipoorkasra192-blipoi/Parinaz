@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flowers for Parinaz</title>
+<title>Flowers for Parinaz </title>
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden}
   #flower-stage{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2;background:transparent!important;background-color:transparent!important;mix-blend-mode:screen;opacity:0;pointer-events:none;transition:opacity 1s ease}
@@ -512,7 +512,7 @@ function addLeaf(origin, axis, az, L) {
   }, 'leaf', 8000, 420);
 }
 
-// Closed bud: green core wrapped in spiralled bracts, gold just peeking through the top.
+// Closed bud: green core wrapped in spiralled bracts, gold just peeking through the top
 function addBud(center, axis, L) {
   const fr = frame(center, axis);
   for (let i = 0; i < 6000; i++) {
@@ -600,7 +600,7 @@ function addGift(x, z, size, turn, body, ribbon) {
     dot(-h, v, u, band ? ribbon : body, 0.6);
     dot(u, h, v, band || Math.abs(v) < size * 0.09 ? ribbon : body, 1.2);
   }
-  for (let i = 0; i < 1800; i++) {                                         // bow: two loops
+  for (let i = 0; i < 1800; i++) {                                   
     const a = rnd(0, TAU), side = i % 2 ? 1 : -1, r = size * 0.2;
     dot(side * r * (1 + Math.cos(a)) + rnd(-.015, .015), h + r * 0.75 * (1 + Math.sin(a)) + rnd(-.015, .015), rnd(-.05, .05), ribbon, 1.2);
   }
@@ -631,8 +631,7 @@ function addPhoto() {
   }
 }
 function addPhotoFrame() {
-  // A tiny premium display bezel around Parinaz's portrait.
-  // Dark graphite body, rose-gold outer trim and a soft pink inner glow.
+
   for (let i = 0; i < 15000; i++) {
     const x = rnd(-0.49, 0.49), y = rnd(-0.615, 0.615);
     const ax = Math.abs(x), ay = Math.abs(y);
@@ -817,7 +816,7 @@ function bind(o) {
   gl.enableVertexAttribArray(loc.aSF); gl.vertexAttribPointer(loc.aSF, 2, gl.FLOAT, false, S, 36);
 }
 
-// Second pass: redraw the whole picture as glowing code letters.
+
 const GLYPHS = 'const{}()=>[];+*/<01ifxyzPARINAZKsra&#.:';
 const atlas = document.createElement('canvas'); atlas.width = GLYPHS.length * 16; atlas.height = 24;
 { const g = atlas.getContext('2d'); g.font = 'bold 22px monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
@@ -928,7 +927,7 @@ function frameLoop(now) {
   const R = [cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy];
   const asp = cv.width / cv.height;
   beginScene();
-  gl.depthMask(true);   // must be on, or the depth buffer is never cleared
+  gl.depthMask(true);   
   gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
   gl.uniformMatrix3fv(U.uR, false, R);
