@@ -280,11 +280,15 @@ phoneSubmit.addEventListener('click', async () => {
 
 
 const TAU = Math.PI * 2;
-const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 const cv = document.getElementById('gl');
-const gl = cv.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
+const gl = cv.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true })
+  || cv.getContext('webgl', { alpha: false })
+  || cv.getContext('experimental-webgl', { alpha: false });
 if (!gl) {
-  document.body.innerHTML = '<div style="color:white;font:16px sans-serif;padding:24px">مرورگر نتوانست WebGL را فعال کند. با Chrome یا Firefox به‌روز امتحان کنید و Hardware Acceleration را روشن کنید.</div>';
+  cv.remove();
+  document.getElementById('flower-stage').remove();
+  loveBox.classList.add('on');
+  loveStatus.textContent = 'انیمیشن گل‌ها روی این مرورگر اجرا نمی‌شه 🌸';
   throw new Error('WebGL is not available');
 }
 
