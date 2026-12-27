@@ -2,7 +2,7 @@ import sys, time
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-# settings 
+
 CW, CH = 7, 14       # size of one digit cell in pixels (keep CH = 2 * CW)
 C, R = 140, 70       # grid size in cells (columns, rows) -> keep C*CW == R*CH for a square picture
 BG = 0.18            # brightness of the colored tile behind each digit (0 = black)
